@@ -31,8 +31,9 @@ test('two sessions of different categories on the same day', () => {
     expect(focusSecondsOn(sessions, 1, '2026-01-05')).toBe(600);
 })
 
+const reading: Category = { id: 1, name: 'Reading', goalInMinutes: 15, mode: 'single' }
+
 test('does not reach the goal at 14:59', () => {
-    const reading: Category = { id: 1, name: 'Reading', goalInMinutes: 15, mode: 'single' }
     const sessions: Session[] = [
         { id: 1, categoryId: 1, day: '2026-01-05', focusInSeconds: 400 },
         { id: 2, categoryId: 1, day: '2026-01-05', focusInSeconds: 499 }
@@ -41,7 +42,6 @@ test('does not reach the goal at 14:59', () => {
 })
 
 test('reaches the goal at 15:00', () => {
-    const reading: Category = { id: 1, name: 'Reading', goalInMinutes: 15, mode: 'single' }
     const sessions: Session[] = [
         { id: 1, categoryId: 1, day: '2026-01-05', focusInSeconds: 400 },
         { id: 2, categoryId: 1, day: '2026-01-05', focusInSeconds: 500 }
@@ -50,7 +50,6 @@ test('reaches the goal at 15:00', () => {
 })
 
 test('is greater than the goal', () => {
-    const reading: Category = { id: 1, name: 'Reading', goalInMinutes: 15, mode: 'single' }
     const sessions: Session[] = [
         { id: 1, categoryId: 1, day: '2026-01-05', focusInSeconds: 400 },
         { id: 2, categoryId: 1, day: '2026-01-05', focusInSeconds: 600 }
@@ -59,9 +58,8 @@ test('is greater than the goal', () => {
 })
 
 test('is greater than the goal in only one session', () => {
-    const reading: Category = { id: 1, name: 'Reading', goalInMinutes: 15, mode: 'single' }
     const sessions: Session[] = [
-        { id: 1, categoryId: 1, day: '2026-01-05', focusInSeconds: 900 }
+        { id: 1, categoryId: 1, day: '2026-01-05', focusInSeconds: 1200 }
     ];
     expect(isGoalReached(reading, sessions, '2026-01-05')).toBe(true);
 })
