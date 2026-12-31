@@ -151,7 +151,7 @@ test('should return the second painting when the first already has 12 pieces', (
     expect(findActivePainting(paintings, pieces)).toEqual({ id: 2 });
 })
 
-test('should return the undefined painting when both have 12 pieces', () => {
+test('should return undefined when all paintings are complete', () => {
     const paintings: Painting[] = [ { id: 1 }, { id: 2 } ];
     const pieces: Piece[] = [ ...makePieces(12, 1), ...makePieces(12, 2) ];
     expect(findActivePainting(paintings, pieces)).toBeUndefined();
