@@ -1,4 +1,4 @@
-export type { Mode, Category, Session, Piece };
+export type { Mode, Category, Session, Piece, Painting };
 
 type Mode = 'pomodoro' | 'single'; 
 interface Category {
@@ -19,4 +19,8 @@ interface Piece {
     categoryId: number;
     day: string; // Format: YYYY-MM-DD
     paintingId: number;
+}
+
+interface Painting {
+    id: number;
 }
