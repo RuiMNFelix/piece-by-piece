@@ -1,5 +1,6 @@
-type Mode = 'pomodoro' | 'single'; 
+export type { Mode, Category, Session, Piece };
 
+type Mode = 'pomodoro' | 'single'; 
 interface Category {
     id: number;
     name: string;
